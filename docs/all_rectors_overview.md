@@ -190,17 +190,19 @@ Code Style: Translates Silverstripe ORM `filter()` and similar calls from string
 
 ### ListSortLegacyArrayToMapRector
 
-Silverstripe 5.0: Convert legacy list-style `sort()` arrays to the column => direction map
+Silverstripe 5.0: Convert legacy list-style `DataList::sort()` arrays to the column => direction map
 
 - class: [`Netwerkstatt\SilverstripeRector\Rector\ORM\ListSortLegacyArrayToMapRector`](../src/Rector/ORM/ListSortLegacyArrayToMapRector.php)
 
 ```diff
-@@ -1,6 +1,6 @@
+@@ -1,7 +1,7 @@
 -$list->sort(['Title DESC']);
 -$list->sort(['Sort', 'Title DESC']);
 -$list->sort(['Title' => 'DESC', 'Created ASC']);
+-$list->sort([0 => 'Title DESC', 'Created']);
 +$list->sort(['Title' => 'DESC']);
 +$list->sort(['Sort' => 'ASC', 'Title' => 'DESC']);
++$list->sort(['Title' => 'DESC', 'Created' => 'ASC']);
 +$list->sort(['Title' => 'DESC', 'Created' => 'ASC']);
  // Raw SQL and dynamic values cannot be converted losslessly and are left unchanged
  $list->sort(['Score + Bonus DESC']);
